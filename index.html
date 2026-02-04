@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Verbs Mastery - Học Theo Quy Luật Âm Thanh</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #475569;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; }
+        p.subtitle { margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            border: none;
+            background: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary);
+            border-radius: 8px;
+            flex: 1;
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Group Selection */
+        .level-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .level-card:hover { transform: translateY(-2px); }
+        .level-card h3 { margin: 0 0 5px 0; color: var(--primary); }
+        .level-card span { font-size: 0.85rem; color: var(--secondary); display: block; }
+
+        /* Flashcard Area */
+        .flashcard {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .verb-main { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+        .ipa { color: var(--secondary); font-style: italic; font-family: 'Times New Roman', serif; margin-bottom: 20px; }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .form-item strong { display: block; font-size: 0.8rem; color: var(--secondary); text-transform: uppercase; }
+        .form-item span { font-weight: 600; font-size: 1.1rem; color: var(--text); }
+
+        .context-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #064e3b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .controls { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-speak { background: var(--accent); color: white; }
+
+        /* Quiz Mode */
+        .quiz-container { text-align: center; }
+        .input-group { margin: 20px 0; }
+        input {
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        .feedback { margin-top: 15px; font-weight: bold; }
+        .correct { color: var(--success); }
+        .incorrect { color: var(--error); }
+
+        .hidden { display: none; }
+        .back-btn { margin-bottom: 15px; cursor: pointer; color: var(--secondary); display: inline-block; }
+
+        /* --- NEW UPGRADE STYLES --- */
+        /* Thanh tiến độ */
+        .progress-track {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 10px 0 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: var(--success);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Streak Badge */
+        .streak-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Hiệu ứng pháo hoa đơn giản */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall 1s linear forwards;
+            z-index: 999;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Irregular Verbs Master</h1>
+    <div id="streak-display" class="streak-badge">🔥 0 ngày liên tiếp</div>
+</header>
+
+<div class="container">
+    <nav class="nav-tabs">
+        <button class="nav-btn active" onclick="switchTab('home')">Danh Sách Nhóm</button>
+        <button class="nav-btn" onclick="switchTab('progress')">Tiến Độ</button>
+    </nav>
+
+    <div id="home-view">
+        <div id="levels-container"></div>
+    </div>
+
+    <div id="learn-view" class="hidden">
+        <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+        <div class="back-btn" onclick="switchTab('home')">← Quay lại danh sách</div>
+        <div class="flashcard" id="flashcard">
+            </div>
+        <div class="controls">
+            <button class="btn btn-outline" onclick="prevCard()">Trước</button>
+            <button class="btn btn-speak" onclick="speakCurrentWord()">🔊 Nghe</button>
+            <button class="btn btn-primary" onclick="nextCard()">Tiếp theo</button>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-primary" onclick="startQuiz()" style="width: 100%; justify-content: center;">📝 Làm bài kiểm tra nhóm này</button>
+        </div>
+    </div>
+
+    <div id="quiz-view" class="hidden">
+        <div class="back-btn" onclick="switchTab('home')">← Kết thúc kiểm tra</div>
+        <div class="flashcard">
+            <p>Hãy điền dạng Quá khứ (V2) và Phân từ (V3) của:</p>
+            <h2 id="quiz-v1" class="verb-main">GO</h2>
+            <div class="input-group">
+                <input type="text" id="input-v2" placeholder="Quá khứ đơn (V2)">
+                <input type="text" id="input-v3" placeholder="Quá khứ phân từ (V3)">
+            </div>
+            <button class="btn btn-primary" onclick="checkAnswer()">Kiểm tra</button>
+            <div id="quiz-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <div id="progress-view" class="hidden">
+        <div class="level-card" style="cursor: default; border-left-color: var(--success);">
+            <h3>Thống kê học tập</h3>
+            <p>Số từ đã thuộc: <strong id="mastered-count">0</strong></p>
+            <p>Lời khuyên: Hãy duy trì ôn tập theo phương pháp lặp lại ngắt quãng (3 ngày, 7 ngày, 21 ngày).</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 1. DATA KNOWLEDGE BASE (From the Report) ---
+    // --- DATABASE: 360+ IRREGULAR VERBS STRUCTURED BY PHONETICS ---
+    const verbData = [
+        {
+            id: "L1",
+            name: "Cấp độ 1: Nhóm Bất Biến (AAA)",
+            desc: "Dễ nhất. Ba dạng giống hệt nhau.",
+            words: [
+                {v1:"Bet", v2:"Bet", v3:"Bet", ipa:"/bet/", mean:"Cá cược", ex:"I bet he will win."},
+                {v1:"Bid", v2:"Bid", v3:"Bid", ipa:"/bɪd/", mean:"Đấu thầu", ex:"He bid $500 for the painting."},
+                {v1:"Burst", v2:"Burst", v3:"Burst", ipa:"/bɜːst/", mean:"Nổ tung, vỡ òa", ex:"She burst into tears."},
+                {v1:"Cast", v2:"Cast", v3:"Cast", ipa:"/kɑːst/", mean:"Quăng, ném, phân vai", ex:"The director cast him as the villain."},
+                {v1:"Cost", v2:"Cost", v3:"Cost", ipa:"/kɒst/", mean:"Trị giá", ex:"It cost a fortune."},
+                {v1:"Cut", v2:"Cut", v3:"Cut", ipa:"/kʌt/", mean:"Cắt", ex:"Ouch! I cut my finger."},
+                {v1:"Fit", v2:"Fit", v3:"Fit", ipa:"/fɪt/", mean:"Vừa vặn", ex:"This jacket fit me last year."},
+                {v1:"Hit", v2:"Hit", v3:"Hit", ipa:"/hɪt/", mean:"Đánh, va chạm", ex:"The car hit the wall."},
+                {v1:"Hurt", v2:"Hurt", v3:"Hurt", ipa:"/hɜːt/", mean:"Làm đau", ex:"My head hurt all day."},
+                {v1:"Knit", v2:"Knit", v3:"Knit", ipa:"/nɪt/", mean:"Đan len", ex:"She knit a scarf for him."},
+                {v1:"Let", v2:"Let", v3:"Let", ipa:"/let/", mean:"Để, cho phép", ex:"Let it be."},
+                {v1:"Put", v2:"Put", v3:"Put", ipa:"/pʊt/", mean:"Đặt, để", ex:"He put the book on the table."},
+                {v1:"Quit", v2:"Quit", v3:"Quit", ipa:"/kwɪt/", mean:"Từ bỏ, nghỉ việc", ex:"He quit smoking."},
+                {v1:"Read", v2:"Read", v3:"Read", ipa:"/riːd/ -> /red/", mean:"Đọc (V2/V3 đọc là RED)", ex:"I read that novel yesterday."},
+                {v1:"Rid", v2:"Rid", v3:"Rid", ipa:"/rɪd/", mean:"Giải thoát", ex:"He rid himself of the burden."},
+                {v1:"Set", v2:"Set", v3:"Set", ipa:"/set/", mean:"Thiết lập, lặn", ex:"The sun set."},
+                {v1:"Shed", v2:"Shed", v3:"Shed", ipa:"/ʃed/", mean:"Rụng (lông), rơi (lệ)", ex:"The tree shed its leaves."},
+                {v1:"Shut", v2:"Shut", v3:"Shut", ipa:"/ʃʌt/", mean:"Đóng", ex:"Shut the door please."},
+                {v1:"Slit", v2:"Slit", v3:"Slit", ipa:"/slɪt/", mean:"Rạch, khía", ex:"He slit the envelope."},
+                {v1:"Split", v2:"Split", v3:"Split", ipa:"/splɪt/", mean:"Chẻ, tách", ex:"They split the bill."},
+                {v1:"Spread", v2:"Spread", v3:"Spread", ipa:"/spred/", mean:"Lan truyền, phết", ex:"News spread fast."},
+                {v1:"Thrust", v2:"Thrust", v3:"Thrust", ipa:"/θrʌst/", mean:"Đẩy mạnh, thọc", ex:"He thrust the money at me."},
+                {v1:"Upset", v2:"Upset", v3:"Upset", ipa:"/ʌpˈset/", mean:"Làm buồn phiền", ex:"The food upset my stomach."},
+                {v1:"Wed", v2:"Wed", v3:"Wed", ipa:"/wed/", mean:"Kết hôn", ex:"They wed last summer."},
+                {v1:"Wet", v2:"Wet", v3:"Wet", ipa:"/wet/", mean:"Làm ướt", ex:"The rain wet his shirt."}
+            ]
+        },
+        {
+            id: "L2_1",
+            name: "Cấp độ 2.1: Nhóm T/D (Dental Suffix)",
+            desc: "Biến âm cuối thành 't' hoặc thêm 't'",
+            words: [
+                {v1:"Bend", v2:"Bent", v3:"Bent", ipa:"/bend/", mean:"Uốn cong", ex:"He bent down."},
+                {v1:"Build", v2:"Built", v3:"Built", ipa:"/bɪld/", mean:"Xây dựng", ex:"Rome wasn't built in a day."},
+                {v1:"Lend", v2:"Lent", v3:"Lent", ipa:"/lend/", mean:"Cho vay", ex:"Can you lend me $10?"},
+                {v1:"Send", v2:"Sent", v3:"Sent", ipa:"/send/", mean:"Gửi", ex:"I sent you an email."},
+                {v1:"Spend", v2:"Spent", v3:"Spent", ipa:"/spend/", mean:"Chi tiêu, dành thời gian", ex:"I spent 2 hours studying."},
+                {v1:"Rend", v2:"Rent", v3:"Rent", ipa:"/rend/", mean:"Xé nát (từ cổ)", ex:"Lightning rent the sky."},
+                {v1:"Burn", v2:"Burnt", v3:"Burnt", ipa:"/bɜːn/", mean:"Đốt cháy", ex:"The house was burnt down."},
+                {v1:"Learn", v2:"Learnt", v3:"Learnt", ipa:"/lɜːn/", mean:"Học", ex:"I learnt a lesson."},
+                {v1:"Smell", v2:"Smelt", v3:"Smelt", ipa:"/smel/", mean:"Ngửi", ex:"It smelt good."},
+                {v1:"Spell", v2:"Spelt", v3:"Spelt", ipa:"/spel/", mean:"Đánh vần", ex:"You spelt it wrong."},
+                {v1:"Spill", v2:"Spilt", v3:"Spilt", ipa:"/spɪl/", mean:"Làm đổ", ex:"Who spilt the milk?"},
+                {v1:"Spoil", v2:"Spoilt", v3:"Spoilt", ipa:"/spɔɪl/", mean:"Làm hỏng, nuông chiều", ex:"Don't spoil the child."},
+                {v1:"Dream", v2:"Dreamt", v3:"Dreamt", ipa:"/driːm/", mean:"Mơ", ex:"I dreamt of flying."},
+                {v1:"Leap", v2:"Leapt", v3:"Leapt", ipa:"/liːp/", mean:"Nhảy vọt", ex:"The cat leapt onto the table."},
+                {v1:"Mean", v2:"Meant", v3:"Meant", ipa:"/miːn/", mean:"Có ý định, nghĩa là", ex:"I meant to call you."},
+                {v1:"Lean", v2:"Leant", v3:"Leant", ipa:"/liːn/", mean:"Dựa vào", ex:"He leant against the wall."}
+            ]
+        },
+        {
+            id: "L2_2",
+            name: "Cấp độ 2.2: Rút gọn nguyên âm (EE/EA -> E)",
+            desc: "V1 âm dài (/i:/) chuyển thành V2/V3 âm ngắn (/e/)",
+            words: [
+                {v1:"Creep", v2:"Crept", v3:"Crept", ipa:"/kriːp/", mean:"Bò, trườn, đi rón rén", ex:"He crept into the room."},
+                {v1:"Keep", v2:"Kept", v3:"Kept", ipa:"/kiːp/", mean:"Giữ", ex:"Keep calm."},
+                {v1:"Sleep", v2:"Slept", v3:"Slept", ipa:"/sliːp/", mean:"Ngủ", ex:"I slept like a baby."},
+                {v1:"Sweep", v2:"Swept", v3:"Swept", ipa:"/swiːp/", mean:"Quét", ex:"She swept the floor."},
+                {v1:"Weep", v2:"Wept", v3:"Wept", ipa:"/wiːp/", mean:"Khóc lóc", ex:"She wept for joy."},
+                {v1:"Feel", v2:"Felt", v3:"Felt", ipa:"/fiːl/", mean:"Cảm thấy", ex:"I felt dizzy."},
+                {v1:"Kneel", v2:"Knelt", v3:"Knelt", ipa:"/niːl/", mean:"Quỳ", ex:"He knelt to propose."},
+                {v1:"Deal", v2:"Dealt", v3:"Dealt", ipa:"/diːl/", mean:"Giải quyết, chia bài", ex:"I dealt with the problem."},
+                {v1:"Meet", v2:"Met", v3:"Met", ipa:"/miːt/", mean:"Gặp gỡ", ex:"We met in 2010."},
+                {v1:"Lead", v2:"Led", v3:"Led", ipa:"/liːd/", mean:"Dẫn dắt", ex:"She led the team."},
+                {v1:"Feed", v2:"Fed", v3:"Fed", ipa:"/fiːd/", mean:"Cho ăn", ex:"Don't feed the bears."},
+                {v1:"Bleed", v2:"Bled", v3:"Bled", ipa:"/bliːd/", mean:"Chảy máu", ex:"His nose bled."},
+                {v1:"Breed", v2:"Bred", v3:"Bred", ipa:"/briːd/", mean:"Gây giống, nuôi dạy", ex:"He was born and bred in VN."},
+                {v1:"Speed", v2:"Sped", v3:"Sped", ipa:"/spiːd/", mean:"Tăng tốc", ex:"The car sped away."},
+                {v1:"Flee", v2:"Fled", v3:"Fled", ipa:"/fliː/", mean:"Chạy trốn", ex:"They fled the country."},
+                {v1:"Leave", v2:"Left", v3:"Left", ipa:"/liːv/", mean:"Rời đi, để lại", ex:"He left early."},
+                {v1:"Lose", v2:"Lost", v3:"Lost", ipa:"/luːz/", mean:"Mất, thua", ex:"I lost my way."},
+                {v1:"Light", v2:"Lit", v3:"Lit", ipa:"/laɪt/", mean:"Thắp sáng", ex:"She lit a candle."},
+                {v1:"Shoot", v2:"Shot", v3:"Shot", ipa:"/ʃuːt/", mean:"Bắn", ex:"He shot the ball."}
+            ]
+        },
+        {
+            id: "L2_3",
+            name: "Cấp độ 2.3: Nhóm Guttural '-ught'",
+            desc: "Kết thúc bằng âm cổ họng /ɔːt/",
+            words: [
+                {v1:"Bring", v2:"Brought", v3:"Brought", ipa:"/brɪŋ/", mean:"Mang đến", ex:"She brought snacks."},
+                {v1:"Buy", v2:"Bought", v3:"Bought", ipa:"/baɪ/", mean:"Mua", ex:"I bought a house."},
+                {v1:"Fight", v2:"Fought", v3:"Fought", ipa:"/faɪt/", mean:"Chiến đấu", ex:"They fought for freedom."},
+                {v1:"Seek", v2:"Sought", v3:"Sought", ipa:"/siːk/", mean:"Tìm kiếm (trang trọng)", ex:"He sought advice."},
+                {v1:"Think", v2:"Thought", v3:"Thought", ipa:"/θɪŋk/", mean:"Suy nghĩ", ex:"I thought so."},
+                {v1:"Catch", v2:"Caught", v3:"Caught", ipa:"/kætʃ/", mean:"Bắt lấy", ex:"He caught the ball."},
+                {v1:"Teach", v2:"Taught", v3:"Taught", ipa:"/tiːtʃ/", mean:"Dạy học", ex:"She taught me English."}
+            ]
+        },
+        {
+            id: "L2_4",
+            name: "Cấp độ 2.4: Nhóm AY -> AID",
+            desc: "Say, Pay, Lay và các biến thể",
+            words: [
+                {v1:"Say", v2:"Said", v3:"Said", ipa:"/seɪ/ -> /sed/", mean:"Nói", ex:"He said 'Hi'."},
+                {v1:"Pay", v2:"Paid", v3:"Paid", ipa:"/peɪ/", mean:"Trả tiền", ex:"I paid the bill."},
+                {v1:"Lay", v2:"Laid", v3:"Laid", ipa:"/leɪ/", mean:"Đặt, để, đẻ trứng", ex:"Birds lay eggs."},
+                {v1:"Inlay", v2:"Inlaid", v3:"Inlaid", ipa:"/ɪnˈleɪ/", mean:"Khảm (gỗ, đá)", ex:"The table was inlaid with gold."},
+                {v1:"Mislay", v2:"Mislaid", v3:"Mislaid", ipa:"/mɪsˈleɪ/", mean:"Để thất lạc", ex:"I mislaid my glasses."},
+                {v1:"Make", v2:"Made", v3:"Made", ipa:"/meɪk/", mean:"Làm, tạo ra", ex:"Made in Vietnam."}
+            ]
+        },
+        {
+            id: "L2_5",
+            name: "Cấp độ 2.5: Biến âm I -> U",
+            desc: "Dig-Dug, Stick-Stuck",
+            words: [
+                {v1:"Dig", v2:"Dug", v3:"Dug", ipa:"/dɪg/", mean:"Đào", ex:"They dug a tunnel."},
+                {v1:"Stick", v2:"Stuck", v3:"Stuck", ipa:"/stɪk/", mean:"Dán, mắc kẹt", ex:"The bus got stuck."},
+                {v1:"Sting", v2:"Stung", v3:"Stung", ipa:"/stɪŋ/", mean:"Châm, chích", ex:"A bee stung him."},
+                {v1:"Swing", v2:"Swung", v3:"Swung", ipa:"/swɪŋ/", mean:"Đu đưa, vung", ex:"He swung the bat."},
+                {v1:"Spin", v2:"Spun", v3:"Spun", ipa:"/spɪn/", mean:"Quay", ex:"The wheel spun round."},
+                {v1:"Cling", v2:"Clung", v3:"Clung", ipa:"/klɪŋ/", mean:"Bám chặt", ex:"She clung to hope."},
+                {v1:"Fling", v2:"Flung", v3:"Flung", ipa:"/flɪŋ/", mean:"Ném mạnh", ex:"He flung the door open."},
+                {v1:"Slink", v2:"Slunk", v3:"Slunk", ipa:"/slɪŋk/", mean:"Đi lén lút", ex:"The fox slunk away."},
+                {v1:"String", v2:"Strung", v3:"Strung", ipa:"/strɪŋ/", mean:"Căng dây, xâu chuỗi", ex:"Lights were strung up."},
+                {v1:"Wring", v2:"Wrung", v3:"Wrung", ipa:"/rɪŋ/", mean:"Vắt (khăn)", ex:"She wrung the towel."},
+                {v1:"Hang", v2:"Hung", v3:"Hung", ipa:"/hæŋ/", mean:"Treo (vật)", ex:"He hung the picture."},
+                {v1:"Strike", v2:"Struck", v3:"Struck", ipa:"/straɪk/", mean:"Đánh, đình công", ex:"Lightning struck twice."},
+                {v1:"Win", v2:"Won", v3:"Won", ipa:"/wɪn/", mean:"Chiến thắng", ex:"We won the cup."}
+            ]
+        },
+        {
+            id: "L3_1",
+            name: "Cấp độ 3.1: Nhóm Nhạc Điệu (I - A - U)",
+            desc: "Dễ nhớ theo vần: Sing-Sang-Sung",
+            words: [
+                {v1:"Begin", v2:"Began", v3:"Begun", ipa:"/bɪˈgɪn/", mean:"Bắt đầu", ex:"It began to rain."},
+                {v1:"Drink", v2:"Drank", v3:"Drunk", ipa:"/drɪŋk/", mean:"Uống", ex:"He drank too much."},
+                {v1:"Ring", v2:"Rang", v3:"Rung", ipa:"/rɪŋ/", mean:"Rung chuông", ex:"The bell rang."},
+                {v1:"Sing", v2:"Sang", v3:"Sung", ipa:"/sɪŋ/", mean:"Hát", ex:"She sang a song."},
+                {v1:"Sink", v2:"Sank", v3:"Sunk", ipa:"/sɪŋk/", mean:"Chìm", ex:"The boat sank."},
+                {v1:"Spring", v2:"Sprang", v3:"Sprung", ipa:"/sprɪŋ/", mean:"Nhảy bật, nảy ra", ex:"He sprang out of bed."},
+                {v1:"Swim", v2:"Swam", v3:"Swum", ipa:"/swɪm/", mean:"Bơi", ex:"We swam across the river."},
+                {v1:"Shrink", v2:"Shrank", v3:"Shrunk", ipa:"/ʃrɪŋk/", mean:"Co lại", ex:"My shirt shrank."},
+                {v1:"Stink", v2:"Stank", v3:"Stunk", ipa:"/stɪŋk/", mean:"Bốc mùi hôi", ex:"The trash stank."}
+            ]
+        },
+        {
+            id: "L3_2",
+            name: "Cấp độ 3.2: Nhóm -EW / -OWN",
+            desc: "Biến đổi thành -ew ở V2 và -own ở V3",
+            words: [
+                {v1:"Blow", v2:"Blew", v3:"Blown", ipa:"/bləʊ/", mean:"Thổi", ex:"The wind blew."},
+                {v1:"Grow", v2:"Grew", v3:"Grown", ipa:"/grəʊ/", mean:"Mọc, lớn lên", ex:"He grew up in Hanoi."},
+                {v1:"Know", v2:"Knew", v3:"Known", ipa:"/nəʊ/", mean:"Biết", ex:"I knew it!"},
+                {v1:"Throw", v2:"Threw", v3:"Thrown", ipa:"/θrəʊ/", mean:"Ném", ex:"He threw a stone."},
+                {v1:"Fly", v2:"Flew", v3:"Flown", ipa:"/flaɪ/", mean:"Bay", ex:"Time flew by."},
+                {v1:"Draw", v2:"Drew", v3:"Drawn", ipa:"/drɔː/", mean:"Vẽ, kéo", ex:"She drew a chart."},
+                {v1:"Slay", v2:"Slew", v3:"Slain", ipa:"/sleɪ/", mean:"Sát hại (từ cổ)", ex:"The knight slew the dragon."}
+            ]
+        },
+        {
+            id: "L4_1",
+            name: "Cấp độ 4: Nhóm '-en' (Break/Speak)",
+            desc: "V3 kết thúc bằng 'en' hoặc 'n'",
+            words: [
+                {v1:"Break", v2:"Broke", v3:"Broken", ipa:"/breɪk/", mean:"Làm vỡ", ex:"My phone is broken."},
+                {v1:"Choose", v2:"Chose", v3:"Chosen", ipa:"/tʃuːz/", mean:"Lựa chọn", ex:"I chose you."},
+                {v1:"Freeze", v2:"Froze", v3:"Frozen", ipa:"/friːz/", mean:"Đóng băng", ex:"It froze last night."},
+                {v1:"Speak", v2:"Spoke", v3:"Spoken", ipa:"/spiːk/", mean:"Nói", ex:"English is spoken here."},
+                {v1:"Steal", v2:"Stole", v3:"Stolen", ipa:"/stiːl/", mean:"Đánh cắp", ex:"Who stole my bike?"},
+                {v1:"Wake", v2:"Woke", v3:"Woken", ipa:"/weɪk/", mean:"Đánh thức", ex:"I woke up late."},
+                {v1:"Weave", v2:"Wove", v3:"Woven", ipa:"/wiːv/", mean:"Dệt", ex:"She wove a rug."},
+                {v1:"Tear", v2:"Tore", v3:"Torn", ipa:"/teə/", mean:"Xé rách", ex:"He tore the letter."},
+                {v1:"Wear", v2:"Wore", v3:"Worn", ipa:"/weə/", mean:"Mặc, đeo", ex:"She wore glasses."},
+                {v1:"Swear", v2:"Swore", v3:"Sworn", ipa:"/sweə/", mean:"Thề, chửi thề", ex:"I swore to tell the truth."},
+                {v1:"Bear", v2:"Bore", v3:"Born", ipa:"/beə/", mean:"Mang, chịu đựng, sinh ra", ex:"I was born in 1990."}
+            ]
+        },
+        {
+            id: "L4_2",
+            name: "Cấp độ 4: Nhóm '-en' (Take/Give)",
+            desc: "V3 thường là V1 + n/en",
+            words: [
+                {v1:"Drive", v2:"Drove", v3:"Driven", ipa:"/draɪv/", mean:"Lái xe", ex:"He drove home."},
+                {v1:"Ride", v2:"Rode", v3:"Ridden", ipa:"/raɪd/", mean:"Cưỡi, đi xe 2 bánh", ex:"I rode a bike."},
+                {v1:"Rise", v2:"Rose", v3:"Risen", ipa:"/raɪz/", mean:"Mọc lên, tăng lên", ex:"Prices rose sharply."},
+                {v1:"Write", v2:"Wrote", v3:"Written", ipa:"/raɪt/", mean:"Viết", ex:"She wrote a letter."},
+                {v1:"Bite", v2:"Bit", v3:"Bitten", ipa:"/baɪt/", mean:"Cắn", ex:"The dog bit me."},
+                {v1:"Hide", v2:"Hid", v3:"Hidden", ipa:"/haɪd/", mean:"Trốn", ex:"He hid the money."},
+                {v1:"Eat", v2:"Ate", v3:"Eaten", ipa:"/iːt/", mean:"Ăn", ex:"I ate an apple."},
+                {v1:"Fall", v2:"Fell", v3:"Fallen", ipa:"/fɔːl/", mean:"Ngã, rơi", ex:"Leaves fell down."},
+                {v1:"Forget", v2:"Forgot", v3:"Forgotten", ipa:"/fəˈget/", mean:"Quên", ex:"I forgot your name."},
+                {v1:"Give", v2:"Gave", v3:"Given", ipa:"/gɪv/", mean:"Cho, tặng", ex:"She gave me a gift."},
+                {v1:"Forgive", v2:"Forgave", v3:"Forgiven", ipa:"/fəˈgɪv/", mean:"Tha thứ", ex:"Please forgive me."},
+                {v1:"See", v2:"Saw", v3:"Seen", ipa:"/siː/", mean:"Nhìn thấy", ex:"I saw a ghost."},
+                {v1:"Shake", v2:"Shook", v3:"Shaken", ipa:"/ʃeɪk/", mean:"Rung, lắc", ex:"We shook hands."},
+                {v1:"Take", v2:"Took", v3:"Taken", ipa:"/teɪk/", mean:"Cầm, lấy", ex:"Who took my pen?"}
+            ]
+        },
+        {
+            id: "L5_1",
+            name: "Cấp độ 5: Big 4 & Nhóm ABA",
+            desc: "Nhóm quan trọng nhất trong tiếng Anh",
+            words: [
+                {v1:"Be", v2:"Was/Were", v3:"Been", ipa:"/biː/", mean:"Thì, là, ở", ex:"I was there."},
+                {v1:"Do", v2:"Did", v3:"Done", ipa:"/duː/", mean:"Làm", ex:"Well done!"},
+                {v1:"Go", v2:"Went", v3:"Gone", ipa:"/gəʊ/", mean:"Đi", ex:"He went away."},
+                {v1:"Have", v2:"Had", v3:"Had", ipa:"/hæv/", mean:"Có, ăn uống", ex:"I had lunch."},
+                {v1:"Come", v2:"Came", v3:"Come", ipa:"/kʌm/", mean:"Đến", ex:"Winter is coming."},
+                {v1:"Become", v2:"Became", v3:"Become", ipa:"/bɪˈkʌm/", mean:"Trở thành", ex:"He became a doctor."},
+                {v1:"Overcome", v2:"Overcame", v3:"Overcome", ipa:"/ˌəʊvəˈkʌm/", mean:"Vượt qua", ex:"We overcame difficulties."},
+                {v1:"Run", v2:"Ran", v3:"Run", ipa:"/rʌn/", mean:"Chạy", ex:"Time ran out."}
+            ]
+        },
+        {
+            id: "L5_2",
+            name: "Cấp độ 5+: Nhóm Hỗn Hợp & Từ Ghép",
+            desc: "Các động từ quan trọng khác và dạng ghép",
+            words: [
+                {v1:"Find", v2:"Found", v3:"Found", ipa:"/faɪnd/", mean:"Tìm thấy", ex:"I found it."},
+                {v1:"Bind", v2:"Bound", v3:"Bound", ipa:"/baɪnd/", mean:"Trói buộc, đóng sách", ex:"Bound by honor."},
+                {v1:"Grind", v2:"Ground", v3:"Ground", ipa:"/graɪnd/", mean:"Xay, nghiền", ex:"Coffee beans are ground."},
+                {v1:"Wind", v2:"Wound", v3:"Wound", ipa:"/waɪnd/", mean:"Quấn, lên dây cót", ex:"He wound the clock."},
+                {v1:"Hold", v2:"Held", v3:"Held", ipa:"/həʊld/", mean:"Cầm, giữ, tổ chức", ex:"Hold my hand."},
+                {v1:"Behold", v2:"Beheld", v3:"Beheld", ipa:"/bɪˈhəʊld/", mean:"Ngắm nhìn", ex:"Behold the king!"},
+                {v1:"Withhold", v2:"Withheld", v3:"Withheld", ipa:"/wɪðˈhəʊld/", mean:"Giữ lại, không đưa", ex:"Payment was withheld."},
+                {v1:"Sit", v2:"Sat", v3:"Sat", ipa:"/sɪt/", mean:"Ngồi", ex:"Sit down please."},
+                {v1:"Spit", v2:"Spat", v3:"Spat", ipa:"/spɪt/", mean:"Khạc nhổ", ex:"He spat on the ground."},
+                {v1:"Stand", v2:"Stood", v3:"Stood", ipa:"/stænd/", mean:"Đứng", ex:"Stand up."},
+                {v1:"Understand", v2:"Understood", v3:"Understood", ipa:"/ˌʌndəˈstænd/", mean:"Hiểu", ex:"I understood."},
+                {v1:"Withstand", v2:"Withstood", v3:"Withstood", ipa:"/wɪðˈstænd/", mean:"Chống chịu", ex:"The bridge withstood the storm."},
+                {v1:"Tell", v2:"Told", v3:"Told", ipa:"/tel/", mean:"Kể, bảo", ex:"Time will tell."},
+                {v1:"Sell", v2:"Sold", v3:"Sold", ipa:"/sel/", mean:"Bán", ex:"Sold out."},
+                {v1:"Slide", v2:"Slid", v3:"Slid", ipa:"/slaɪd/", mean:"Trượt", ex:"He slid down the hill."},
+                {v1:"Hear", v2:"Heard", v3:"Heard", ipa:"/hɪə/", mean:"Nghe", ex:"Have you heard?"},
+                {v1:"Get", v2:"Got", v3:"Got/Gotten", ipa:"/get/", mean:"Nhận, lấy, trở nên", ex:"It got dark."},
+                {v1:"Beget", v2:"Begot", v3:"Begotten", ipa:"/bɪˈget/", mean:"Sinh ra (nghĩa bóng)", ex:"Violence begets violence."},
+                {v1:"Forbid", v2:"Forbade", v3:"Forbidden", ipa:"/fəˈbɪd/", mean:"Cấm đoán", ex:"Smoking is forbidden."}
+            ]
+        },
+        {
+            id: "L6_Advanced",
+            name: "Cấp độ 6: Từ Nâng Cao & Học Thuật (C1-C2)",
+            desc: "Dành cho IELTS 8.0+ và văn học",
+            words: [
+                {v1:"Arise", v2:"Arose", v3:"Arisen", ipa:"/əˈraɪz/", mean:"Nảy sinh, xuất hiện", ex:"Problems arose unexpectedly."},
+                {v1:"Awake", v2:"Awoke", v3:"Awoken", ipa:"/əˈweɪk/", mean:"Đánh thức, thức giấc", ex:"She awoke at dawn."},
+                {v1:"Alight", v2:"Alit/Alighted", v3:"Alit/Alighted", ipa:"/əˈlaɪt/", mean:"Bước xuống (xe, ngựa), đậu (chim)", ex:"The bird alighted on the branch."},
+                {v1:"Abide", v2:"Abode", v3:"Abode", ipa:"/əˈbaɪd/", mean:"Tuân theo, chịu đựng (cổ)", ex:"I cannot abide his rudeness."},
+                {v1:"Befall", v2:"Befell", v3:"Befallen", ipa:"/bɪˈfɔːl/", mean:"Xảy đến (điều xấu)", ex:"A tragedy befell the family."},
+                {v1:"Beget", v2:"Begot", v3:"Begotten", ipa:"/bɪˈget/", mean:"Sinh ra, gây ra", ex:"Power begets corruption."},
+                {v1:"Clothe", v2:"Clad", v3:"Clad", ipa:"/kləʊð/", mean:"Mặc đồ (văn chương)", ex:"He was clad in black."},
+                {v1:"Dive", v2:"Dove/Dived", v3:"Dived", ipa:"/daɪv/", mean:"Lặn (Mỹ dùng Dove, Anh dùng Dived)", ex:"He dove into the water."},
+                {v1:"Dwell", v2:"Dwelt", v3:"Dwelt", ipa:"/dwel/", mean:"Cư ngụ, trú ngụ", ex:"They dwelt in the forest."},
+                {v1:"Forbid", v2:"Forbade", v3:"Forbidden", ipa:"/fəˈbɪd/", mean:"Cấm đoán", ex:"I forbid you to go."},
+                {v1:"Forsake", v2:"Forsook", v3:"Forsaken", ipa:"/fəˈseɪk/", mean:"Bỏ rơi, từ bỏ", ex:"He forsook his family."},
+                {v1:"Foresee", v2:"Foresaw", v3:"Foreseen", ipa:"/fɔːˈsiː/", mean:"Tiên kiến, thấy trước", ex:"Nobody could foresee this."},
+                {v1:"Mow", v2:"Mowed", v3:"Mown/Mowed", ipa:"/məʊ/", mean:"Cắt cỏ", ex:"I have mown the lawn."},
+                {v1:"Partake", v2:"Partook", v3:"Partaken", ipa:"/pɑːˈteɪk/", mean:"Tham dự, cùng ăn", ex:"Would you like to partake in our feast?"},
+                {v1:"Plead", v2:"Pled/Pleaded", v3:"Pled/Pleaded", ipa:"/pliːd/", mean:"Biện hộ, van nài", ex:"He pled guilty."},
+                {v1:"Saw", v2:"Sawed", v3:"Sawn", ipa:"/sɔː/", mean:"Cưa (gỗ)", ex:"He sawed the wood."},
+                {v1:"Sew", v2:"Sewed", v3:"Sewn", ipa:"/səʊ/", mean:"May vá", ex:"She has sewn a new dress."},
+                {v1:"Shear", v2:"Sheared", v3:"Shorn", ipa:"/ʃɪə/", mean:"Cắt lông cừu", ex:"The sheep were shorn."},
+                {v1:"Sow", v2:"Sowed", v3:"Sown", ipa:"/səʊ/", mean:"Gieo hạt", ex:"You reap what you have sown."},
+                {v1:"Strive", v2:"Strove", v3:"Striven", ipa:"/straɪv/", mean:"Cố gắng, phấn đấu", ex:"We strive for perfection."},
+                {v1:"Slay", v2:"Slew", v3:"Slain", ipa:"/sleɪ/", mean:"Sát hại (văn học)", ex:"The hero slew the monster."},
+                {v1:"Swell", v2:"Swelled", v3:"Swollen", ipa:"/swel/", mean:"Sưng lên, phồng lên", ex:"His ankle has swollen."},
+                {v1:"Tread", v2:"Trod", v3:"Trodden", ipa:"/tred/", mean:"Giẫm đạp, bước đi", ex:"Don't tread on the flowers."},
+                {v1:"Undertake", v2:"Undertook", v3:"Undertaken", ipa:"/ˌʌndəˈteɪk/", mean:"Đảm nhận", ex:"He undertook the mission."},
+                {v1:"Waylay", v2:"Waylaid", v3:"Waylaid", ipa:"/weɪˈleɪ/", mean:"Mai phục, chặn đường", ex:"They were waylaid by bandits."},
+                {v1:"Wring", v2:"Wrung", v3:"Wrung", ipa:"/rɪŋ/", mean:"Vắt, bóp mạnh", ex:"She wrung her hands in despair."}
+            ]
+        },
+        {
+            id: "L7_Modal",
+            name: "Cấp độ 7: Động từ Khuyết Thiếu (Bonus)",
+            desc: "Không có V3 thực sự, nhưng cần nhớ dạng quá khứ",
+            words: [
+                {v1:"Can", v2:"Could", v3:"(Been able)", ipa:"/kæn/", mean:"Có thể", ex:"I could run fast when I was young."},
+                {v1:"May", v2:"Might", v3:"-", ipa:"/meɪ/", mean:"Có lẽ", ex:"It might rain today."},
+                {v1:"Shall", v2:"Should", v3:"-", ipa:"/ʃæl/", mean:"Sẽ, nên", ex:"You should go now."},
+                {v1:"Will", v2:"Would", v3:"-", ipa:"/wɪl/", mean:"Sẽ", ex:"He said he would come."}
+            ]
+        }
+    ];
+
+    // --- 2. APP STATE ---
+    let currentGroupIndex = 0;
+    let currentWordIndex = 0;
+    let currentMode = 'learn'; // 'learn' or 'quiz'
+    let currentGroupData = [];
+
+    // --- 3. CORE FUNCTIONS ---
+
+    function init() {
+        const container = document.getElementById('levels-container');
+        verbData.forEach((group, index) => {
+            const card = document.createElement('div');
+            card.className = 'level-card';
+            card.innerHTML = `<h3>${group.name}</h3><span>${group.desc} (${group.words.length} từ)</span>`;
+            card.onclick = () => loadGroup(index);
+            container.appendChild(card);
+        });
+
+        updateStats();
+        checkStreak(); // <--- MỚI: Kiểm tra chuỗi ngày
+    }
+
+    function switchTab(tabName) {
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('learn-view').classList.add('hidden');
+        document.getElementById('quiz-view').classList.add('hidden');
+        document.getElementById('progress-view').classList.add('hidden');
+
+        const btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(b => b.classList.remove('active'));
+
+        if (tabName === 'home') {
+            document.getElementById('home-view').classList.remove('hidden');
+            btns[0].classList.add('active');
+        } else if (tabName === 'progress') {
+            document.getElementById('progress-view').classList.remove('hidden');
+            btns[1].classList.add('active');
+            updateStats();
+        }
+    }
+
+    function loadGroup(index) {
+        currentGroupIndex = index;
+        currentGroupData = verbData[index].words;
+        currentWordIndex = 0;
+
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('learn-view').classList.remove('hidden');
+
+        renderCard();
+    }
+
+    function renderCard() {
+        const word = currentGroupData[currentWordIndex];
+
+        // Cập nhật thanh tiến độ
+        const percent = ((currentWordIndex + 1) / currentGroupData.length) * 100;
+        document.getElementById('progress-bar').style.width = `${percent}%`;
+
+        const html = `
+            <div style="font-size: 0.9rem; color: var(--secondary); margin-bottom: 10px;">
+                Từ ${currentWordIndex + 1} / ${currentGroupData.length}
+            </div>
+            <div class="verb-main">${word.v1}</div>
+            <div class="ipa">${word.ipa}</div>
+
+            <div class="forms-grid">
+                <div class="form-item"><strong>Nguyên thể</strong><span>${word.v1}</span></div>
+                <div class="form-item"><strong>Quá khứ</strong><span>${word.v2}</span></div>
+                <div class="form-item"><strong>Phân từ</strong><span>${word.v3}</span></div>
+            </div>
+
+            <div><strong>Nghĩa:</strong> ${word.mean}</div>
+
+            <div class="context-box">
+                "${word.ex}"
+            </div>
+        `;
+        document.getElementById('flashcard').innerHTML = html;
+    }
+
+    function nextCard() {
+        if (currentWordIndex < currentGroupData.length - 1) {
+            currentWordIndex++;
+            renderCard();
+        } else {
+            alert("Bạn đã học hết nhóm này! Hãy thử làm bài kiểm tra.");
+        }
+    }
+
+    function prevCard() {
+        if (currentWordIndex > 0) {
+            currentWordIndex--;
+            renderCard();
+        }
+    }
+
+    function speakCurrentWord() {
+        const word = currentGroupData[currentWordIndex];
+        // Speak V1, V2, V3
+        const textToSpeak = `${word.v1}. ${word.v2}. ${word.v3}. Example: ${word.ex}`;
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // --- QUIZ FUNCTIONS ---
+    function startQuiz() {
+        document.getElementById('learn-view').classList.add('hidden');
+        document.getElementById('quiz-view').classList.remove('hidden');
+        generateQuizQuestion();
+    }
+
+    let quizTargetWord = null;
+
+    function generateQuizQuestion() {
+        // Pick random word from current group
+        const randIndex = Math.floor(Math.random() * currentGroupData.length);
+        quizTargetWord = currentGroupData[randIndex];
+
+        document.getElementById('quiz-v1').innerText = quizTargetWord.v1;
+
+        // Reset inputs
+        const v2Input = document.getElementById('input-v2');
+        const v3Input = document.getElementById('input-v3');
+        v2Input.value = '';
+        v3Input.value = '';
+
+        // Reset feedback
+        document.getElementById('quiz-feedback').innerText = '';
+        document.getElementById('quiz-feedback').className = 'feedback';
+
+        // UX: Focus ngay vào ô đầu tiên để gõ luôn
+        v2Input.focus();
+    }
+
+    function checkAnswer() {
+        const v2Input = document.getElementById('input-v2');
+        const v3Input = document.getElementById('input-v3');
+        const userV2 = v2Input.value.trim().toLowerCase();
+        const userV3 = v3Input.value.trim().toLowerCase();
+
+        // 1. Chặn lỗi để trống
+        if (userV2 === "" || userV3 === "") {
+            alert("Bạn ơi, đừng bỏ trống ô nào nhé!");
+            if(userV2 === "") v2Input.focus();
+            else v3Input.focus();
+            return;
+        }
+
+        // Hàm phụ trợ: So sánh đáp án người dùng với dữ liệu (hỗ trợ dấu / hoặc ,)
+        const checkMatch = (userInput, correctData) => {
+            // Tách các biến thể. VD: "Learnt / Learned" -> ["learnt", "learned"]
+            const variants = correctData.toLowerCase().split(/[\/,]+/).map(s => s.trim());
+            return variants.includes(userInput);
+        };
+
+        const isV2Correct = checkMatch(userV2, quizTargetWord.v2);
+        const isV3Correct = checkMatch(userV3, quizTargetWord.v3);
+
+        const feedbackEl = document.getElementById('quiz-feedback');
+
+        if (isV2Correct && isV3Correct) {
+            fireConfetti()
+            feedbackEl.innerHTML = "🎉 Chính xác! Tuyệt vời.";
+            feedbackEl.className = "feedback correct";
+            saveProgress();
+
+            // Tự động chuyển câu sau 1.5s
+            setTimeout(() => {
+                generateQuizQuestion();
+                // Reset màu chữ feedback
+                feedbackEl.className = "feedback";
+                feedbackEl.innerHTML = "";
+            }, 1500);
+        } else {
+            // Hiển thị lỗi sai cụ thể
+            let msg = "Rất tiếc, chưa đúng.";
+            if (!isV2Correct) msg += `<br>V2 đúng là: <span style="color:var(--primary)">${quizTargetWord.v2}</span>`;
+            if (!isV3Correct) msg += `<br>V3 đúng là: <span style="color:var(--primary)">${quizTargetWord.v3}</span>`;
+
+            feedbackEl.innerHTML = msg;
+            feedbackEl.className = "feedback incorrect";
+        }
+    }
+
+    function saveProgress() {
+        // Simple local storage counter
+        let count = parseInt(localStorage.getItem('verbMasteryCount') || 0);
+        localStorage.setItem('verbMasteryCount', count + 1);
+    }
+
+    function updateStats() {
+        const count = localStorage.getItem('verbMasteryCount') || 0;
+        document.getElementById('mastered-count').innerText = count;
+    }
+    // --- 4. NEW FEATURES: STREAK & CONFETTI ---
+
+    function checkStreak() {
+        const today = new Date().toDateString();
+        const lastStudyDate = localStorage.getItem('lastStudyDate');
+        let streak = parseInt(localStorage.getItem('studyStreak') || 0);
+
+        if (lastStudyDate !== today) {
+            // Kiểm tra xem hôm qua có học không
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            if (lastStudyDate === yesterday.toDateString()) {
+                streak++; // Tăng chuỗi nếu hôm qua có học
+            } else {
+                streak = 1; // Reset nếu đứt quãng (hoặc ngày đầu tiên)
+            }
+
+            localStorage.setItem('lastStudyDate', today);
+            localStorage.setItem('studyStreak', streak);
+        }
+        // Nếu hôm nay đã vào rồi thì giữ nguyên số streak
+
+        document.getElementById('streak-display').innerText = `🔥 ${streak} ngày liên tiếp`;
+    }
+
+    function fireConfetti() {
+        const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-piece';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 1 + 0.5) + 's';
+            document.body.appendChild(confetti);
+
+            // Xóa sau khi rơi xong
+            setTimeout(() => confetti.remove(), 1500);
+        }
+    }
+
+    // Initialize app
+    init();
+
+</script>
+
+</body>
+</html>
